@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MY GALLERY — A modern, responsive image gallery with category filters, lightbox, and smooth animations." />
+  <title>MY GALLERY — Modern Image Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header" role="banner">
+    <div class="header-content">
+      <div class="logo">
+        <span class="logo-text">MY GALLERY</span>
+      </div>
+      <p class="header-tagline">Enjoy beautiful photography</p>
+    </div>
+    <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+    <div class="hero-blob hero-blob--3" aria-hidden="true"></div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main-content" role="main">
+
+    <!-- Filter Bar -->
+    <section class="filter-section" aria-label="Gallery filters">
+      <div class="container">
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter by category"></div>
+        <p class="gallery-count" id="gallery-count" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="gallery-section" aria-label="Photo gallery">
+      <div class="container">
+        <div class="gallery-grid" id="gallery-grid" role="list"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🖼️</div>
+          <h2>No images found</h2>
+          <p>Try selecting a different category.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" aria-hidden="true" tabindex="-1">
+    <div class="lightbox__backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox__panel">
+      <button class="lightbox__close" id="lightbox-close" aria-label="Close (Esc)">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" id="lightbox-prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lightbox__image-wrap">
+        <div class="lightbox__spinner" id="lightbox-spinner">
+          <div class="spinner-ring"></div>
+        </div>
+        <img class="lightbox__image" id="lightbox-img" src="" alt="" draggable="false" />
+      </div>
+      <button class="lightbox__nav lightbox__nav--next" id="lightbox-next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="lightbox__caption">
+        <div class="lightbox__caption-inner">
+          <h2 class="lightbox__title" id="lightbox-title"></h2>
+          <span class="lightbox__category" id="lightbox-category"></span>
+        </div>
+        <span class="lightbox__counter" id="lightbox-counter"></span>
+      </div>
+      <div class="lightbox__thumbs" id="lightbox-thumbs" role="list" aria-label="Thumbnails"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <p class="footer-text"><span class="footer-brand">MY GALLERY</span> — taken with passion</p>
+      <p class="footer-sub">← → arrow keys to navigate · Esc to close</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
